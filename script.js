@@ -58,6 +58,14 @@ const closeBtn = document.getElementById("lightbox-close");
 const prevBtn = document.getElementById("lightbox-prev");
 const nextBtn = document.getElementById("lightbox-next");
 
+// Create the lightbox video element dynamically
+const lightboxVideo = document.createElement("video");
+lightboxVideo.id = "lightbox-video";
+lightboxVideo.controls = true;
+lightboxVideo.playsInline = true;
+lightboxVideo.style.display = "none";
+lightboxImg.insertAdjacentElement("afterend", lightboxVideo);
+
 let activeFilter = "all";
 let visibleItems = ARTWORKS;
 let currentIndex = 0;
@@ -73,15 +81,20 @@ function renderGallery() {
   grid.innerHTML = "";
 
   visibleItems.forEach((art, index) => {
+    const isVideo = art.type === "video";
     const card = document.createElement("button");
     card.type = "button";
     card.className = "art-card";
     card.innerHTML = `
       <div class="art-thumb-wrap">
-        <img src="${art.src}" alt="${art.title}" loading="lazy" />
+        ${
+          isVideo
+            ? `<video src="${art.src}" poster="${art.poster || ""}" muted playsinline preload="metadata"></video>`
+            : `<img src="${art.src}" alt="${art.title}" loading="lazy" />`
+        }
       </div>
       <div class="art-body">
-        <h3 class="art-title">${art.title}</h3>
+        <h3 class="art-title">${art.title}${isVideo ? " · Video" : ""}</h3>
         <p class="art-meta">${art.medium} · ${art.year}</p>
       </div>
     `;
@@ -95,8 +108,24 @@ function openLightbox(index) {
   const art = visibleItems[currentIndex];
   if (!art) return;
 
-  lightboxImg.src = art.src;
-  lightboxImg.alt = art.title;
+  const isVideo = art.type === "video";
+
+  if (isVideo) {
+    lightboxImg.style.display = "none";
+    lightboxImg.src = "";
+    lightboxVideo.style.display = "block";
+    lightboxVideo.poster = art.poster || "";
+    lightboxVideo.src = art.src;
+    lightboxVideo.load();
+  } else {
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute("src");
+    lightboxVideo.style.display = "none";
+    lightboxImg.style.display = "block";
+    lightboxImg.src = art.src;
+    lightboxImg.alt = art.title;
+  }
+
   lightboxTitle.textContent = art.title;
   lightboxMeta.textContent = `${art.medium} · ${art.year}`;
 
@@ -106,6 +135,8 @@ function openLightbox(index) {
 }
 
 function closeLightbox() {
+  lightboxVideo.pause();
+  lightboxVideo.removeAttribute("src");
   lightbox.classList.remove("is-open");
   lightbox.setAttribute("aria-hidden", "true");
 }
