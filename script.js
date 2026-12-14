@@ -42,7 +42,8 @@ const ARTWORKS = [
     medium: "premiere pro",
     year: "2026",
     src: "assets/Adobe Express - My Movie 1 copy-1.mp4"
-  }.
+  }
+  ];
 
 
 const grid = document.getElementById("gallery-grid");
