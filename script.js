@@ -1,47 +1,41 @@
 const ARTWORKS = [
   {
-    title: "Cobalt Tide",
+    title: "collage",
     category: "digital",
-    medium: "Digital painting",
+    medium: "photoshop",
     year: "2026",
-    src: "https://placehold.co/1200x900/e8f1ff/1d6fe8?text=Cobalt+Tide"
+    src: "assets/collage.jpg"
   },
   {
-    title: "Harbor Geometry",
-    category: "prints",
-    medium: "Archival risograph",
+    title: "code",
+    category: "code",
+    medium: "Visual Studio",
     year: "2026",
     src: "https://placehold.co/1200x900/dbeafe/124fb0?text=Harbor+Geometry"
   },
   {
-    title: "Morning Light Study",
-    category: "studies",
-    medium: "Gouache on paper",
-    year: "2025",
+    title: "code 2",
+    category: "code",
+    medium: "illustrator",
+    year: "2026",
     src: "https://placehold.co/1200x900/eff6ff/0b1f3a?text=Morning+Light+Study"
   },
   {
-    title: "Signal Tower",
+    title: "vector art",
     category: "digital",
     medium: "Vector illustration",
     year: "2026",
     src: "https://placehold.co/1200x900/e0ecff/1d6fe8?text=Signal+Tower"
   },
-  {
-    title: "Contour No. 4",
-    category: "studies",
-    medium: "Ink study",
-    year: "2025",
-    src: "https://placehold.co/1200x900/f4f8ff/124fb0?text=Contour+No.+4"
-  },
-  {
-    title: "Cerulean Horizon",
-    category: "prints",
-    medium: "Screenprint",
+
+{
+    title: "blender",
+    category: "blender",
+    medium: "blender",
     year: "2026",
-    src: "https://placehold.co/1200x900/cfe2ff/0b1f3a?text=Cerulean+Horizon"
-  }
-];
+    src: "https://placehold.co/1200x900/e0ecff/1d6fe8?text=Signal+Tower"
+  },
+
 
 const grid = document.getElementById("gallery-grid");
 const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
