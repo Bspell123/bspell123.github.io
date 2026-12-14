@@ -11,21 +11,21 @@ const ARTWORKS = [
     category: "code",
     medium: "Visual Studio",
     year: "2026",
-    src: "https://placehold.co/1200x900/dbeafe/124fb0?text=Harbor+Geometry"
+    src: "assets/matrix1"
   },
   {
     title: "code 2",
     category: "code",
     medium: "illustrator",
     year: "2026",
-    src: "https://placehold.co/1200x900/eff6ff/0b1f3a?text=Morning+Light+Study"
+    src: "assets/codevid.mp4"
   },
   {
     title: "vector art",
     category: "digital",
     medium: "Vector illustration",
     year: "2026",
-    src: "https://placehold.co/1200x900/e0ecff/1d6fe8?text=Signal+Tower"
+    src: "assets/dizzydogg.jpg"
   },
 
 {
@@ -33,7 +33,15 @@ const ARTWORKS = [
     category: "blender",
     medium: "blender",
     year: "2026",
-    src: "https://placehold.co/1200x900/e0ecff/1d6fe8?text=Signal+Tower"
+    src: "assets/televisionisland"
+  },
+
+  {
+    title: "video",
+    category: "video",
+    medium: "premiere pro",
+    year: "2026",
+    src: "assets/Adobe Express - My Movie 1 copy-1.mp4"
   },
 
 
