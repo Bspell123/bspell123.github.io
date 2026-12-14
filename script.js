@@ -1,17 +1,17 @@
 const ARTWORKS = [
   {
-    title: "collage",
+    title: "mash up",
     category: "digital",
     medium: "photoshop",
     year: "2026",
-    src: "assets/collage.jpg"
+    src: "assets/Collage.jpg"
   },
   {
     title: "code",
     category: "code",
     medium: "Visual Studio",
     year: "2026",
-    src: "assets/matrix1"
+    src: "assets/matrix1.jpg"
   },
   {
     title: "code 2",
@@ -21,7 +21,7 @@ const ARTWORKS = [
     src: "assets/codevid.mp4"
   },
   {
-    title: "vector art",
+    title: "dizzy dog",
     category: "digital",
     medium: "Vector illustration",
     year: "2026",
@@ -29,17 +29,17 @@ const ARTWORKS = [
   },
 
 {
-    title: "blender",
+    title: "TV Island",
     category: "blender",
     medium: "blender",
     year: "2026",
-    src: "assets/televisionisland"
+    src: "assets/televisionisland.png"
   },
 
   {
     title: "video",
     category: "video",
-    medium: "premiere pro",
+    medium: "Premiere Pro",
     year: "2026",
     src: "assets/Adobe Express - My Movie 1 copy-1.mp4"
   }
