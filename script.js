@@ -8,14 +8,14 @@ const ARTWORKS = [
   },
   {
     title: "code",
-    category: "code",
+    category: "Code",
     medium: "Visual Studio",
     year: "2026",
     src: "assets/matrix1.jpg"
   },
   {
     title: "code 2",
-    category: "code",
+    category: "Video",
     medium: "illustrator",
     year: "2026",
     src: "assets/codevid.mp4"
@@ -30,7 +30,7 @@ const ARTWORKS = [
 
 {
     title: "TV Island",
-    category: "blender",
+    category: "Digital",
     medium: "blender",
     year: "2026",
     src: "assets/televisionisland.png"
@@ -38,7 +38,7 @@ const ARTWORKS = [
 
   {
     title: "video",
-    category: "video",
+    category: "Video",
     medium: "Premiere Pro",
     year: "2026",
     src: "assets/Adobe Express - My Movie 1 copy-1.mp4"
