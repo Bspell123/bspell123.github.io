@@ -376,3 +376,34 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+.art-thumb-wrap {
+  position: relative;
+}
+
+.video-controls {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: flex;
+  gap: 0.4rem;
+  z-index: 2;
+}
+
+.video-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.video-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
