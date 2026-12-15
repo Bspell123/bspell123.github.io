@@ -18,7 +18,7 @@ const ARTWORKS = [
     category: "video",
     medium: "Visual Studio",
     year: "2026",
-    src: "assets/codevid.mp4"
+    src: "assets/codevidreal.mp4"
   },
   {
     title: "dizzy dog",
