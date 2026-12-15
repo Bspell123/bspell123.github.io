@@ -16,7 +16,7 @@ const ARTWORKS = [
   {
     title: "code 2",
     category: "video",
-    medium: "illustrator",
+    medium: "Visual Studio",
     year: "2026",
     src: "assets/codevid.mp4"
   },
