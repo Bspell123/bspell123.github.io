@@ -9,14 +9,14 @@ const ARTWORKS = [
   {
     title: "code",
     category: "code",
-    medium: "Visual Studio",
+    medium: "Processing",
     year: "2026",
     src: "assets/matrix1.jpg"
   },
   {
     title: "code 2",
     category: "video",
-    medium: "Visual Studio",
+    medium: "Processing",
     year: "2026",
     src: "assets/codevidreal.mp4"
   },
