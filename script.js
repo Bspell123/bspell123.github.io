@@ -73,23 +73,42 @@ let currentIndex = 0;
 yearEl.textContent = String(new Date().getFullYear());
 
 function renderGallery() {
+  const normalizedFilter = activeFilter.trim().toLowerCase();
   visibleItems =
-    activeFilter === "all"
+    normalizedFilter === "all"
       ? ARTWORKS
-      : ARTWORKS.filter((item) => item.category === activeFilter);
+      : ARTWORKS.filter(
+          (item) => (item.category || "").trim().toLowerCase() === normalizedFilter
+        );
 
   grid.innerHTML = "";
 
+  if (!visibleItems.length) {
+    const empty = document.createElement("p");
+    empty.className = "hero-copy";
+    empty.textContent = `No pieces in "${activeFilter}" yet.`;
+    grid.appendChild(empty);
+    return;
+  }
+
   visibleItems.forEach((art, index) => {
     const isVideo = art.type === "video";
-    const card = document.createElement("button");
-    card.type = "button";
+    const card = document.createElement("div");
     card.className = "art-card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+
     card.innerHTML = `
       <div class="art-thumb-wrap">
         ${
           isVideo
-            ? `<video src="${art.src}" poster="${art.poster || ""}" muted playsinline preload="metadata"></video>`
+            ? `
+              <video src="${art.src}" ${art.poster ? `poster="${art.poster}"` : ""} muted playsinline preload="metadata"></video>
+              <div class="video-controls">
+                <button type="button" class="video-btn play-btn" aria-label="Play video">▶</button>
+                <button type="button" class="video-btn sound-btn" aria-label="Unmute video">🔇</button>
+              </div>
+            `
             : `<img src="${art.src}" alt="${art.title}" loading="lazy" />`
         }
       </div>
@@ -98,7 +117,41 @@ function renderGallery() {
         <p class="art-meta">${art.medium} · ${art.year}</p>
       </div>
     `;
+
     card.addEventListener("click", () => openLightbox(index));
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLightbox(index);
+      }
+    });
+
+    if (isVideo) {
+      const videoEl = card.querySelector("video");
+      const playBtn = card.querySelector(".play-btn");
+      const soundBtn = card.querySelector(".sound-btn");
+
+      playBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (videoEl.paused) {
+          videoEl.play();
+          playBtn.textContent = "❚❚";
+          playBtn.setAttribute("aria-label", "Pause video");
+        } else {
+          videoEl.pause();
+          playBtn.textContent = "▶";
+          playBtn.setAttribute("aria-label", "Play video");
+        }
+      });
+
+      soundBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        videoEl.muted = !videoEl.muted;
+        soundBtn.textContent = videoEl.muted ? "🔇" : "🔊";
+        soundBtn.setAttribute("aria-label", videoEl.muted ? "Unmute video" : "Mute video");
+      });
+    }
+
     grid.appendChild(card);
   });
 }
